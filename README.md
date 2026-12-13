@@ -12,6 +12,26 @@
 
 OnionzWeb pairs an onion search and crawler with a browser built on Tor Browser. It is separate from Onionz and does not touch it. In beta.
 
+### Browser
+
+- **Tor Browser's engine:** Runs at the Safest security level, with each onion site on its own Tor route.
+- **Onion only:** Requests and redirects to normal websites are blocked.
+- **Tabs:** Up to eight. Links that open a new window open a new tab.
+- **Check the address:** A banner shows the full address when a link takes you to another site, with a tick for your bookmarks.
+
+### Search
+
+- **Your own index:** Built on your phone over Tor and encrypted.
+- **Proper search:** Ranked results, phrases, words to leave out, and one site at a time.
+- **Saved text:** Read a page as text before opening it live.
+
+### Privacy
+
+- **New private session:** Restarts with a fresh browser profile and fresh Tor routes.
+- **JavaScript per site:** Off by default. Allow it on a site for one visit or always, and manage the list.
+- **App lock and no screenshots:** Optional PIN or fingerprint; screenshots are blocked.
+- **Careful copying:** Copied links are hidden from clipboard previews; pages cannot read your clipboard.
+
 > **Please read before you download:** Some uses of OnionzWeb can break the law. [What the law says](https://torusapps.com/law/#onionzweb).
 
 ## Download the OnionzWeb APK
