@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://customgpter.github.io/onionzweb/sitemap.xml
