@@ -30,10 +30,8 @@ jobs:
           ln -s "$ANDROID_HOME/build-tools/37.0.0" toolchain/sdk/build-tools/37.0.0
           ln -s "$ANDROID_HOME/platforms/android-37.2" toolchain/sdk/platforms/android-37.2
           ln -s /usr/lib/jvm/java-21-openjdk-amd64 toolchain/jdk
-          curl -sSfL -o toolchain/ecj-3.42.0.jar https://repo1.maven.org/maven2/org/eclipse/jdt/ecj/3.42.0/ecj-3.42.0.jar
-          echo "29f6d3918ee02db4400c103bc25dd90a22491c3a395867d9393070cb96a7dd29  toolchain/ecj-3.42.0.jar" | sha256sum -c
           cp -r tools/browser-build toolchain/browser-build
-          curl -sSfL -o vendor/tor-browser-arm64.apk https://archive.torproject.org/tor-package-archive/torbrowser/16.0.2/tor-browser-android-aarch64-16.0.2.apk
+          curl -sSfL --retry 6 --retry-delay 30 --retry-all-errors -o vendor/tor-browser-arm64.apk https://archive.torproject.org/tor-package-archive/torbrowser/16.0.2/tor-browser-android-aarch64-16.0.2.apk
           echo "e937a744fae08a34ea0bd22fa69f6007affe859c51f9ff1a6ba02d1dc0394108  vendor/tor-browser-arm64.apk" | sha256sum -c
       - name: Build from source (unsigned)
         run: |
