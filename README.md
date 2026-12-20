@@ -20,7 +20,7 @@ OnionzWeb is free and open source under the [GNU GPL version 3](LICENSE), with t
 
 ### Build it yourself
 
-Python 3, JDK 21 and the Android SDK (build tools 37.0.0, platform 37.2), on Linux or WSL. Make a `toolchain` folder in `OnionzWeb` holding `jdk`, `sdk/build-tools/37.0.0`, `sdk/platforms/android-37.2` and `ecj-3.42.0.jar` (links are fine), then:
+Python 3, JDK 21 and the Android SDK (build tools 37.0.0, platform 37.2), on Linux or WSL. Make a `toolchain` folder in `OnionzWeb` holding `jdk`, `sdk/build-tools/37.0.0` and `sdk/platforms/android-37.2` (links are fine), then:
 
 ```
 cd OnionzWeb
