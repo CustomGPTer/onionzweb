@@ -1,7 +1,8 @@
-OnionzWeb 0.1.0 dev 10
+OnionzWeb 0.1.0-dev11
 
-- Allow JavaScript per site: choose This visit only or Always. Every other site stays script-free at Tor Browser's Safest level.
-- New JavaScript sites list in the browser menu: see the sites you always allow, and remove one or all.
-- Always-allowed sites are kept in your encrypted index and survive a new private session.
+New
+- OnionzWeb is now open source under the GNU GPL version 3. Anyone can read the code, check what it does and build it themselves: github.com/CustomGPTer/onionzweb
+- Settings > About OnionzWeb shows the source code address (as text, so nothing leaves Tor) and a credit line.
+- Each release is now checked automatically against the published source, file for file.
 
-Install over your current OnionzWeb. Don't uninstall it, or you'll lose your index.
+Nothing else has changed. This is still a test build. Install over your current OnionzWeb to keep everything.
