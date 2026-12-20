@@ -38,7 +38,8 @@ jobs:
       - name: Build from source (unsigned)
         run: |
           cd OnionzWeb
-          python3 build.py
+          # The JDK and SDK belong to the system, and build.py marks their tools executable.
+          sudo python3 build.py
       - name: Download the published APK
         run: gh release download "${{ github.event.release.tag_name || inputs.tag }}" --pattern '*.apk' --dir published
         env:
