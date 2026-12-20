@@ -1,0 +1,92 @@
+ONIONZWEB — NEXT CHAT HANDOVER
+Agreed requirements: 19 November 2026
+
+TASK
+Build a separate Android app called OnionzWeb using the attached current Onionz files as the reference and starting point. Keep Onionz's current features, visual design and behaviour, adding a properly integrated internal browser. When a search-result link is tapped, its live webpage must open inside OnionzWeb.
+
+The user will attach the relevant Onionz files. Inspect those attachments before implementing. They are the source of truth for the existing app; this handover deliberately does not inventory or describe their contents. The latest agreed baseline is Onionz 0.2.0-beta1, or a newer supplied version if the attachments establish one.
+
+PRODUCT IDENTITY AND BASELINE
+- App name: OnionzWeb.
+- Use exactly the same launcher icon as Onionz. Change the displayed app name, not the icon artwork.
+- Android 10 and above.
+- Use a distinct application/package ID, for example com.onionzweb.app, so Onionz and OnionzWeb can be installed together. Do not overwrite, update, uninstall or change the original Onionz app.
+- Keep storage, settings, browser profiles and encryption keys separate from the original app. Do not assume access to Onionz's private data. Its existing source-JSON import/export workflow can be retained for transferring source addresses explicitly.
+- Preserve the original crawler, local search, saved-text reader, source management, encrypted index, bookmarks, optional locks/history, background controls, themes and previous bug fixes. Add browser functionality without replacing these workflows.
+- Preserve current page-budget and storage controls: default 1,000 pages, slider 10 to Unlimited; default 3 GB index cap, slider 200 MB to 10 GB. Preserve crawler parallelism default 4, adjustable 1–6. Browser cache/downloads must not silently consume or redefine the crawler's index allowance.
+- Maintain the existing polished graphite/violet styling, typography and quality. The browser must feel part of the same app.
+
+ALL 14 RECOMMENDED OPTIONS WERE ACCEPTED
+The user answered "All your recs". Do not repeat these questions.
+
+1. BROWSER FOUNDATION — A
+Prioritise and assess a Tor Browser-derived foundation, integrating supported privacy protections and accepting a larger app/more integration work. Confirm current technical feasibility using official project documentation and the supplied source before choosing the final integration. Do not describe a generic embedded engine with a proxy as equivalent to Tor Browser. A materially different privacy architecture must be explained before substitution.
+
+2. ALLOWED WEBSITES/RESOURCES — A
+Onion addresses only. Block ordinary-web top-level pages, redirects and subresources, including images and scripts hosted outside onion services. The restriction must apply to browser requests as well as the crawler. Tor's own relay/directory/bootstrap infrastructure necessarily has its own network connections; the onion-only rule describes website content, not a prohibition on Tor infrastructure.
+
+3. SEARCH-RESULT CLICK — A
+Tapping a search result opens a new tab in the internal browser, preserving the search query, results and scroll position. Do not send it to an external browser by default. Retain an explicit way to read the original saved text as an alternative. Ordinary in-page links navigate normally inside the internal browser; avoid uncontrolled popup/new-tab creation.
+
+4. BROWSER ENTRY/UI — A
+Add a Browser item to the bottom navigation. Provide an address bar, back/forward, refresh/stop, tab controls and an easy return to Search. Keep all existing main app sections and their state.
+
+5. JAVASCRIPT — A
+Off by default. Provide temporary, clearly scoped per-site permission for websites that need it. One site's permission must not enable scripts globally. Do not persist permission beyond the private session by default. Explain compatibility consequences in Help.
+
+6. COOKIES/WEBSITE STORAGE — A
+Session-only first-party cookies/storage; block third-party cookies. Use supported private-browsing and first-party isolation facilities. No saved website passwords, automatic form filling or persistent login exceptions by default. Temporary sessions should support sites that need first-party cookies.
+
+7. AUTOMATIC SESSION CLEANUP — A
+Clear temporary browser data when the last browser tab closes. Include cookies, transient website storage, browsing cache and session permissions, to the extent supported and verified by the chosen engine. Close related network activity. Use ephemeral/private profiles and handle interrupted termination safely; do not rely solely on an Android app-exit callback. Do not restore old private tabs after a cold start. Never clear the crawled index or other deliberately saved app data as part of this browser cleanup.
+
+8. BROWSER HISTORY — A
+Off by default, with optional encrypted local browser history. Retain manually saved browser bookmarks. Keep browser history distinct from the original app's search-history setting. Deliberately saved bookmarks, the search index and any explicitly opted-in persistent history are not temporary cookie/cache state; make retention and deletion controls clear. No browsing history or suggestions are sent to an external service.
+
+9. DOWNLOADS — A
+Ask before every download, fetch through Tor only and let the user choose where to save it. Never automatically open downloaded files. Apply onion-only validation to download redirects. Do not hand fetching to a system download mechanism that can connect directly. Exported files are outside the private browser session; explain this at the relevant save action.
+
+10. IMAGES/VIDEO/AUDIO — A
+Images may load normally from permitted onion resources. Video/audio require a tap; no autoplay. Playback traffic must remain Tor-routed and respect the same destination rules. Do not enable unverified direct-network media paths to make a site work.
+
+11. LINKS TO OTHER APPS — A
+Block automatic or user-triggered launches of other apps from webpage links by default, including intent/custom-scheme, telephone, email and maps links. Web navigation stays inside OnionzWeb. No automatic ACTION_VIEW fallback to Chrome, Tor Browser or other applications.
+
+12. SESSION-CLEARING CONTROLS — A
+Provide both "New private session" and "Clear this site's data". New private session closes browser tabs and clears browser session state. Per-site clearing must remove the selected site's relevant session data and permissions. Do not call this guaranteed anonymity or claim it erases the crawler's saved index. Do not claim a new IP/circuit unless actually implemented and verified; a new circuit alone is not proof of unlinkability.
+
+13. CRAWLER DURING BROWSING — A
+Automatically pause active crawling while the user browses live pages. Drain/cancel its active requests safely and keep unfinished URLs queued. When leaving active live browsing, resume only if crawling was running before the browser-triggered pause; never override a user's manual pause. Suspend inactive browser tabs where supported. Keep browser session state and crawler traffic contexts separated using the chosen foundation's supported isolation mechanisms.
+
+14. TAB LIMIT — A
+Eight browser tabs maximum. Suspend inactive tabs where supported to reduce memory/network use. At the limit, provide a clear choice to close a tab; do not silently discard another tab or create unlimited background tabs.
+
+PRIVACY AND SECURITY ACCEPTANCE REQUIREMENTS
+The goal is very strong privacy and anonymity protection. Complete anonymity, zero bugs and equivalence to the official Tor Browser must not be promised.
+
+- Every website request, including redirects, subresources, frames, workers, media and downloads, must use the controlled Tor path. Disable channels that cannot be reliably forced through it. No direct fallback, proxy bypass or local/public DNS/DoH resolution of onion destinations.
+- Do not start remote loads until Tor routing is ready and verified. Connection failure, Tor loss or unsupported protection must stop browsing and show an actionable error, not bypass privacy controls.
+- Enforce destination restrictions below the visible address bar. Hiding ordinary-web results or intercepting only top-level navigation is insufficient.
+- Keep strict certificate validation for HTTPS. Do not ignore SSL errors to make onion pages load. Support the permitted HTTP and HTTPS onion URLs without inventing a direct-network workaround.
+- Disable or block WebRTC/direct UDP paths, unsolicited popups, external app launches and unnecessary location/camera/microphone/sensor capabilities. No unnecessary permissions.
+- No analytics, advertising, remote fonts, telemetry or identifying crash uploads. Audit the browser engine's own background networking, prefetching, prediction, DNS and update/check services.
+- Reuse supported, maintained anti-fingerprinting protections from the selected foundation. Do not invent unique per-device user agents or claim that randomising a user agent alone creates anonymity.
+- Remote websites must never receive the privileged JavaScript/native bridge used by Onionz's local interface, local app assets, filesystem access or access to its encrypted database. Keep the privileged app shell and untrusted browsing surface strictly separated. Do not simply turn the existing local interface WebView into a general website viewer.
+- Retain encrypted local app storage, optional app lock, backup exclusions and screenshot/recent-app-preview protection from the original app. Keep the lock effective for browser screens and tabs too.
+- Keep session cleanup separate from deletion of the saved search index and bookmarks. No destructive recovery or silent plaintext fallback.
+- Honour supported Tor stream/session isolation. Pausing the crawler by itself is not proof that browsing is unlinkable from crawling.
+- Include concise Help for the new controls, their privacy/compatibility tradeoffs and the limits of the protection.
+
+IMPLEMENTATION AND VALIDATION
+1. Inspect the attached Onionz files and current official browser/Tor documentation. Establish a feasible browser foundation and integration plan while preserving the existing app.
+2. Build the separate OnionzWeb application. Keep a stable dedicated signing identity for its future updates; do not modify the original Onionz signing material.
+3. Verify installation alongside Onionz, fresh installation and future update compatibility. Keep all original features working, including the previous startup fix and parallel crawler.
+4. Test the actual networking path: attempted normal-web loads/redirects/subresources, DNS leakage, Tor unavailable/disconnected, media, downloads, engine background requests and all fallback paths. Include popup/custom-scheme, file-access and native-bridge isolation tests.
+5. Verify JavaScript permissions, cookie/third-party isolation, private-session cleanup, unclean exit/restart behaviour, optional history/bookmark retention, the eight-tab limit, navigation state, locks and crawler pause/resume.
+6. Check layout, memory and lifecycle behaviour on Android 10 and a current Android version where devices/emulators are available. Distinguish host/mocked tests from real Android, real Tor and independent security testing. Do not present mock proxy tests as an anonymity audit.
+7. Disclose unverified areas and material implementation constraints. If protections cannot be implemented or verified, label the result appropriately rather than presenting it as a fully anonymous production browser.
+
+DELIVERY
+Provide a signed installable OnionzWeb APK, its private full recovery package and concise setup/test/handover notes, following the attached Onionz reference approach. Retain everything needed for future rebuilds and updates, including any additional browser build requirements where distributable. Keep signing secrets private and out of chat output. State clearly what was built and tested, along with remaining limitations.
+
+Proceed using the accepted decisions above. Ask further questions only if a genuinely unresolved, material requirement prevents implementation; do not repeat settled preferences.

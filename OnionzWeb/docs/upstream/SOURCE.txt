@@ -1,0 +1,4 @@
+Mozilla Firefox 153.7.0 ESR upstream native event callback source, MPL-2.0.
+https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_153_7_0esr_RELEASE/widget/android/EventDispatcher.cpp
+SHA-256: 009dcdd099785ab3c568ed5174e53689b97a15ae343182d67afd94f262e3fc59
+This is upstream lineage source, not a claim that every Tor-patched native byte is identical.

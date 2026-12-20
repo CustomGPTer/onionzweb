@@ -8,6 +8,31 @@
 
 <p align="center"><img src="screens/onionzweb-1.webp" width="220" alt="OnionzWeb screen 1"> <img src="screens/onionzweb-2.webp" width="220" alt="OnionzWeb screen 2"> <img src="screens/onionzweb-3.webp" width="220" alt="OnionzWeb screen 3"></p>
 
+## Open source
+
+OnionzWeb is free and open source under the [GNU GPL version 3](LICENSE), with the additional terms in [NOTICE](NOTICE). Anyone can read the code, check what it does and build it themselves.
+
+- **Source code:** the [`OnionzWeb/`](OnionzWeb/) folder.
+- **How it is secured:** [SECURITY.md](SECURITY.md) explains what it protects against and how.
+- **Every release is checked:** the [Verify release](../../actions/workflows/verify.yml) workflow builds OnionzWeb from this code and confirms the published APK matches it file for file (apart from its signature).
+- **Forks are welcome,** but they must keep the credit "Based on OnionzWeb by Jonathan Jackson – torusapps.com" in their About screen, use their own name and icon, and stay under GPL-3.0.
+- **Questions and ideas:** [Torus Apps community](https://github.com/CustomGPTer/torus-community/discussions).
+
+### Build it yourself
+
+Python 3, JDK 21 and the Android SDK (build tools 37.0.0, platform 37.2), on Linux or WSL. Make a `toolchain` folder in `OnionzWeb` holding `jdk`, `sdk/build-tools/37.0.0`, `sdk/platforms/android-37.2` and `ecj-3.42.0.jar` (links are fine), then:
+
+```
+cd OnionzWeb
+cp -r tools/browser-build toolchain/browser-build
+curl -L -o vendor/tor-browser-arm64.apk https://archive.torproject.org/tor-package-archive/torbrowser/16.0.2/tor-browser-android-aarch64-16.0.2.apk
+python3 build.py
+python3 tests/run.py
+python3 ../.github/verify_apk.py OnionzWeb.apk OnionzWeb_0_1_0_dev11_arm64-unsigned.apk
+```
+
+The engine is Tor Browser 16.0.2 for Android, downloaded from torproject.org; `build.py` refuses any other file. Without the private signing key in `signing/`, the build stops with an unsigned APK. The last line compares your build with an APK downloaded from torusapps.com or the Releases page.
+
 ## About OnionzWeb
 
 OnionzWeb pairs an onion search and crawler with a browser built on Tor Browser. It is separate from Onionz and does not touch it. In beta.
